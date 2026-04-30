@@ -1,7 +1,7 @@
 const { createClient } = require('redis');
 
 const client = createClient({
-  url: 'redis://127.0.0.1:6379'
+  url: process.env.REDIS_URL,
 });
 
 client.on('error', (err) => {
@@ -13,7 +13,9 @@ client.on('connect', () => {
 });
 
 (async () => {
-  await client.connect();
+  if (process.env.REDIS_URL) {
+    await client.connect();
+  }
 })();
 
 module.exports = client;
